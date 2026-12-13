@@ -40,7 +40,7 @@
     </script>
 
     <style>
-        /* VARIÁVEIS CSS - NOVA PALETA (#133042 e #A97A46) */
+        /* VARIÁVEIS CSS - PALETA (#133042 e #A97A46) */
         :root {
             --color-bg: #133042; 
             --color-surface: #193D54; 
@@ -54,6 +54,11 @@
             --pub-1-img: url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80');
             --pub-2-img: url('./GSADV13.jpg'); 
             --pub-3-img: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80');
+        }
+
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
         }
 
         body {
@@ -109,6 +114,69 @@
             transition: transform 0.1s linear;
         }
 
+        /* =========================================================
+           ANIMAÇÃO 2 (ABERTURA DO TOPO - DIREÇÕES OPOSTAS SUTIS)
+           ========================================================= */
+        @keyframes slideFromLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-56px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideFromRight {
+            0% {
+                opacity: 0;
+                transform: translateX(56px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-enter-left {
+            opacity: 0;
+            animation: slideFromLeft 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .hero-enter-right {
+            opacity: 0;
+            animation: slideFromRight 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .hero-delay-1 { animation-delay: 0.15s; }
+        .hero-delay-2 { animation-delay: 0.40s; }
+        .hero-delay-3 { animation-delay: 0.65s; }
+        .hero-delay-4 { animation-delay: 0.90s; }
+
+        /* =========================================================
+           ANIMAÇÃO 1 (FADE PROGRESSIVO + SINCRONIA NA ROLAGEM)
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition:
+                opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 110ms; }
+        .stagger-2 { transition-delay: 220ms; }
+        .stagger-3 { transition-delay: 330ms; }
+        .stagger-4 { transition-delay: 440ms; }
+        .stagger-5 { transition-delay: 550ms; }
+        .stagger-6 { transition-delay: 660ms; }
+
         .img-wrapper {
             position: relative;
         }
@@ -123,18 +191,6 @@
             z-index: -1;
             opacity: 0.65;
         }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
 
         .crossfade-box {
             position: relative;
@@ -173,7 +229,12 @@
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .reveal { opacity: 1; transform: none; transition: none; }
+            .reveal, .hero-enter-left, .hero-enter-right {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+                animation: none !important;
+            }
             .hero-bg { transition: none; transform: none !important; height: 100%; }
             .crossfade-slide { animation: none; opacity: 1; }
         }
@@ -188,14 +249,14 @@
 
     <header id="header" class="fixed w-full top-0 z-50 py-6 px-6 lg:px-12">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="#" class="group">
+            <a href="#" class="group hero-enter-left hero-delay-1">
                 <h1 class="font-serif text-2xl lg:text-3xl font-bold tracking-wide text-brand-light group-hover:text-brand-accent transition-colors">
                     GABRIEL SOARES
                 </h1>
                 <p class="text-[10px] tracking-[0.3em] text-brand-light/75 mt-1 uppercase">Advocacia Criminal</p>
             </a>
 
-            <nav class="hidden md:flex gap-8 items-center text-sm font-medium tracking-wide">
+            <nav class="hidden md:flex gap-8 items-center text-sm font-medium tracking-wide hero-enter-right hero-delay-1">
                 <a href="#inicio" class="hover:text-brand-accent transition-colors">Início</a>
                 <a href="#sobre" class="hover:text-brand-accent transition-colors">Sobre</a>
                 <a href="#atuacao" class="hover:text-brand-accent transition-colors">Áreas de Atuação</a>
@@ -222,21 +283,23 @@
         <a href="#contato" class="mobile-link font-serif text-3xl text-brand-accent mt-4">Fale Comigo</a>
     </div>
 
-    <section id="inicio" class="relative w-full h-[100svh] flex flex-col justify-center items-center text-center px-4 pt-20">
+    <section id="inicio" class="relative w-full h-[100svh] flex flex-col justify-center items-center text-center px-4 pt-20 overflow-hidden">
         <div class="hero-bg-container">
             <div id="hero-bg" class="hero-bg"></div>
         </div>
         
-        <div class="z-10 max-w-4xl mx-auto reveal">
-            <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6">
+        <div class="z-10 max-w-4xl mx-auto">
+            <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 hero-enter-right hero-delay-2">
                 Advocacia criminal de <br><span class="text-brand-accent italic font-normal">excelência técnica</span>.
             </h2>
-            <p class="text-base md:text-xl font-light text-brand-light/85 max-w-3xl mx-auto mb-10 leading-relaxed">
+            <p class="text-base md:text-xl font-light text-brand-light/85 max-w-3xl mx-auto mb-10 leading-relaxed hero-enter-right hero-delay-3">
                 O escritório atua em procedimentos investigativos e processos criminais, em defesa dos interesses de pessoas físicas e jurídicas, sejam elas investigadas, processadas ou vítimas de crimes. Atendemos em todo o território nacional, nos tribunais estaduais e nas Cortes Superiores (STJ e STF).
             </p>
-            <a href="#contato" class="inline-block bg-brand-accent text-white font-medium px-8 py-4 uppercase tracking-wider hover:bg-white hover:text-brand-dark transition-colors">
-                Fale comigo agora
-            </a>
+            <div class="hero-enter-right hero-delay-4">
+                <a href="#contato" class="inline-block bg-brand-accent text-white font-medium px-8 py-4 uppercase tracking-wider hover:bg-white hover:text-brand-dark transition-colors">
+                    Fale comigo agora
+                </a>
+            </div>
         </div>
 
         <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-70 animate-bounce">
@@ -253,26 +316,26 @@
                 <img src="GSADV2.JPG" alt="Gabriel Soares - Advogado Criminalista" class="w-full aspect-[4/5] object-cover object-top bg-brand-deep transition-all duration-700 shadow-xl rounded">
             </div>
 
-            <div class="reveal delay-200">
-                <span class="text-brand-accent tracking-[0.2em] uppercase text-xs font-bold">O Advogado</span>
-                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8">Gabriel Soares</h2>
+            <div>
+                <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">O Advogado</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8 reveal stagger-1">Gabriel Soares</h2>
                 
                 <div class="space-y-6 text-brand-light/85 font-light leading-relaxed">
-                    <p>
+                    <p class="reveal stagger-2">
                         Gabriel Soares Gomes formou-se em Direito pela Universidade Cândido Mendes (UCAM) em 2020. No ano seguinte, ingressou no tradicional curso de especialização em Direito Penal e Criminologia do Instituto de Criminologia e Política Criminal (ICPC), fundado e presidido pelo Professor Juarez Cirino dos Santos.
                     </p>
-                    <p>
+                    <p class="reveal stagger-3">
                         O senso de oportunidade e o compromisso com o aprimoramento teórico permanente levaram-no a cursar, ainda, outras duas especializações: advocacia criminal, oferecida pela Universidade do Estado do Rio de Janeiro (UERJ), e Ciências Criminais, oferecida pela Faculdade Instituto do Rio de Janeiro (FIURJ).
                     </p>
-                    <p>
+                    <p class="reveal stagger-4">
                         A nível de participação institucional, Gabriel Soares é associado ao Instituto Brasileiro de Ciências Criminais (IBCCRIM) e à Sociedade dos Advogados Criminais do Estado do Rio de Janeiro (SACERJ), fundada por Evandro Lins e Silva e Evaristo de Moraes Filho, imortais da advocacia brasileira.
                     </p>
-                    <p>
+                    <p class="reveal stagger-5">
                         Ao lado da advocacia privada, Gabriel também atua como advogado coordenador do Escritório Modelo Nilo Batista, iniciativa que oferece assistência jurídico-penal especializada e gratuita à população empobrecida do Rio de Janeiro.
                     </p>
                 </div>
 
-                <div class="mt-10 pt-10 border-t border-white/15">
+                <div class="mt-10 pt-10 border-t border-white/15 reveal stagger-6">
                     <blockquote class="font-serif text-2xl italic text-brand-light mb-4">
                         "O advogado criminal moderno não pode jogar com o regulamento debaixo do braço, precisa ir a campo em busca de informações para funcionar como coprodutor da decisão penal."
                     </blockquote>
@@ -284,38 +347,38 @@
 
     <section id="atuacao" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-dark">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20 reveal">
-                <span class="text-brand-accent tracking-[0.2em] uppercase text-xs font-bold">Especialidades</span>
-                <h2 class="font-serif text-4xl md:text-5xl mt-4">Áreas de Atuação</h2>
+            <div class="text-center mb-20">
+                <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Especialidades</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Áreas de Atuação</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-1">
                     <i class="ph ph-scales text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Defesa em Inquérito e Ação Penal</h3>
                     <p class="text-sm text-brand-light/75 font-light">Atuação combativa e estratégica desde a fase investigatória policial até a sentença em juízo.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal delay-100">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-2">
                     <i class="ph ph-lock text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Prisões e Audiência de Custódia</h3>
                     <p class="text-sm text-brand-light/75 font-light">Atendimento imediato para análise de legalidade da prisão e pedidos de liberdade provisória.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal delay-200">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-3">
                     <i class="ph ph-gavel text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Tribunal do Júri</h3>
                     <p class="text-sm text-brand-light/75 font-light">Defesa técnica e oratória especializada para julgamentos de crimes dolosos contra a vida.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-4">
                     <i class="ph ph-briefcase text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Crimes Econômicos e Empresariais</h3>
                     <p class="text-sm text-brand-light/75 font-light">Defesa de executivos e empresas em crimes financeiros, tributários e lavagem de capitais.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal delay-100">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-5">
                     <i class="ph ph-scroll text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Habeas Corpus e Recursos</h3>
                     <p class="text-sm text-brand-light/75 font-light">Impetração de HC e atuação perante Tribunais Estaduais, STJ e STF.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal delay-200">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-6">
                     <i class="ph ph-siren text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Atendimento em Delegacia</h3>
                     <p class="text-sm text-brand-light/75 font-light">Acompanhamento de flagrantes e depoimentos 24 horas para garantia de prerrogativas.</p>
@@ -326,12 +389,12 @@
 
     <section id="destaques" class="py-24 lg:py-32 px-6 lg:px-12 overflow-hidden bg-brand-surface">
         <div class="max-w-7xl mx-auto">
-            <div class="flex justify-between items-end mb-16 reveal">
+            <div class="flex justify-between items-end mb-16">
                 <div>
-                    <span class="text-brand-accent tracking-[0.2em] uppercase text-xs font-bold">Na Prática</span>
-                    <h2 class="font-serif text-4xl md:text-5xl mt-4">Destaques da Atuação</h2>
+                    <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Na Prática</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Destaques da Atuação</h2>
                 </div>
-                <div class="hidden md:flex gap-4">
+                <div class="hidden md:flex gap-4 reveal stagger-2">
                     <button id="prev-btn" class="w-12 h-12 border border-white/25 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Anterior">
                         <i class="ph ph-caret-left"></i>
                     </button>
@@ -341,10 +404,10 @@
                 </div>
             </div>
 
-            <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scroll scroll-smooth reveal delay-100 pb-4">
+            <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scroll scroll-smooth pb-4">
                 
                 <!-- Item 1 -->
-                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col">
+                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col reveal stagger-1">
                     <div class="crossfade-box">
                         <img src="GSADV8.jpg" class="crossfade-slide anim-reducao-1" alt="Redução de Danos 1">
                         <img src="GSADV9.jpg" class="crossfade-slide anim-reducao-2" alt="Redução de Danos 2">
@@ -358,7 +421,7 @@
                 </div>
 
                 <!-- Item 2 -->
-                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col">
+                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col reveal stagger-2">
                     <div class="crossfade-box">
                         <img src="GSADV3.jpg" class="crossfade-slide anim-juri-1" alt="Júri 1">
                         <img src="GSADV4.jpg" class="crossfade-slide anim-juri-2" alt="Júri 2">
@@ -371,7 +434,7 @@
                 </div>
 
                 <!-- Item 3 -->
-                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col">
+                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col reveal stagger-3">
                     <div class="crossfade-box">
                         <img src="GSADV11.jpg" class="crossfade-slide anim-sust-1" alt="Sustentação Oral 1">
                         <img src="GSADV12.jpg" class="crossfade-slide anim-sust-2" alt="Sustentação Oral 2">
@@ -390,18 +453,18 @@
 
     <section id="publicacoes" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-dark">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
                 <div>
-                    <span class="text-brand-accent tracking-[0.2em] uppercase text-xs font-bold">Produção Intelectual</span>
-                    <h2 class="font-serif text-4xl md:text-5xl mt-4">Artigos e Reflexões</h2>
+                    <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Produção Intelectual</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Artigos e Reflexões</h2>
                 </div>
-                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="text-sm uppercase tracking-wider text-brand-accent hover:text-white transition-colors mt-6 md:mt-0 flex items-center gap-2 border-b border-brand-accent pb-1">
+                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="text-sm uppercase tracking-wider text-brand-accent hover:text-white transition-colors mt-6 md:mt-0 flex items-center gap-2 border-b border-brand-accent pb-1 reveal stagger-2">
                     Ver todos no LinkedIn <i class="ph ph-arrow-right"></i>
                 </a>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <a href="https://lnkd.in/d2q-dAdC" target="_blank" class="group block cursor-pointer reveal bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
+                <a href="https://lnkd.in/d2q-dAdC" target="_blank" class="group block cursor-pointer reveal stagger-1 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
                     <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                         <div class="w-full h-full bg-[image:var(--pub-1-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                     </div>
@@ -411,7 +474,7 @@
                     <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Leia o artigo <i class="ph ph-arrow-up-right"></i></span>
                 </a>
                 
-                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal delay-100 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
+                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-2 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
                     <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                         <div class="w-full h-full bg-[image:var(--pub-2-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                     </div>
@@ -421,7 +484,7 @@
                     <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Ver no LinkedIn <i class="ph ph-arrow-up-right"></i></span>
                 </a>
 
-                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal delay-200 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
+                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-3 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
                     <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                         <div class="w-full h-full bg-[image:var(--pub-3-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                     </div>
@@ -436,14 +499,14 @@
 
     <section id="contato" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-dark border-t border-white/10">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div class="reveal">
-                <span class="text-brand-accent tracking-[0.2em] uppercase text-xs font-bold">Atendimento</span>
-                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8">Fale Conosco</h2>
-                <p class="text-brand-light/75 font-light mb-12">
+            <div>
+                <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Atendimento</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8 reveal stagger-1">Fale Conosco</h2>
+                <p class="text-brand-light/75 font-light mb-12 reveal stagger-2">
                     Para agendar uma consulta sigilosa ou relatar emergências, utilize os canais abaixo ou preencha o formulário para iniciar o contato via WhatsApp.
                 </p>
 
-                <div class="space-y-6">
+                <div class="space-y-6 reveal stagger-3">
                     <a href="https://wa.me/5521992098888" target="_blank" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
                         <div class="w-12 h-12 bg-white/10 flex items-center justify-center rounded-full"><i class="ph ph-whatsapp text-2xl"></i></div>
                         <div>
@@ -461,7 +524,7 @@
                     </a>
                 </div>
 
-                <div class="mt-12 flex gap-4">
+                <div class="mt-12 flex gap-4 reveal stagger-4">
                     <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="w-10 h-10 border border-white/25 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="LinkedIn">
                         <i class="ph ph-linkedin-logo text-xl"></i>
                     </a>
@@ -471,7 +534,7 @@
                 </div>
             </div>
 
-            <div class="bg-brand-surface p-8 md:p-10 border border-white/10 reveal delay-200">
+            <div class="bg-brand-surface p-8 md:p-10 border border-white/10 reveal stagger-2">
                 <h3 class="font-serif text-2xl mb-6">Iniciar Atendimento</h3>
                 <form id="wpp-form" class="space-y-6">
                     <div>
@@ -555,8 +618,8 @@
 
         const revealElements = document.querySelectorAll('.reveal');
         const revealOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
+            threshold: 0.08,
+            rootMargin: "0px 0px -40px 0px"
         };
 
         const revealOnScroll = new IntersectionObserver(function(entries, observer) {
