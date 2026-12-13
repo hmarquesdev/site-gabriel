@@ -40,11 +40,11 @@
     </script>
 
     <style>
-        /* VARIÁVEIS CSS - PALETA (#133042 e #A97A46) */
+        /* VARIÁVEIS CSS - PALETA FIEL AO MANUAL (#133042 e #A97A46) */
         :root {
             --color-bg: #133042; 
-            --color-surface: #193D54; 
-            --color-deep: #0D2230;
+            --color-surface: #0E2433; 
+            --color-deep: #091822;
             --color-text: #F3F4F6; 
             --color-accent: #A97A46; 
             
@@ -83,11 +83,11 @@
             transition: background-color 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
         }
         header.scrolled {
-            background-color: rgba(19, 48, 66, 0.95);
+            background-color: rgba(14, 36, 51, 0.96);
             backdrop-filter: blur(10px);
             padding-top: 1rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(169, 122, 70, 0.2);
+            border-bottom: 1px solid rgba(169, 122, 70, 0.25);
         }
 
         #mobile-menu {
@@ -105,7 +105,7 @@
             overflow: hidden;
         }
         .hero-bg {
-            background-image: linear-gradient(to bottom, rgba(19, 48, 66, 0.45), rgba(19, 48, 66, 1)), var(--hero-bg);
+            background-image: linear-gradient(to bottom, rgba(19, 48, 66, 0.62), rgba(19, 48, 66, 1)), var(--hero-bg);
             background-size: cover;
             background-position: center;
             width: 100%;
@@ -197,7 +197,7 @@
             height: 100%;
             border: 2px solid var(--color-accent);
             z-index: -1;
-            opacity: 0.65;
+            opacity: 0.75;
         }
 
         .crossfade-box {
@@ -279,7 +279,7 @@
         </div>
     </header>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-md z-40 flex flex-col justify-center items-center gap-8">
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-deep/95 backdrop-blur-md z-40 flex flex-col justify-center items-center gap-8">
         <button id="close-btn" class="absolute top-8 right-6 text-brand-light p-2 focus:outline-none" aria-label="Fechar menu">
             <i class="ph ph-x text-3xl"></i>
         </button>
@@ -317,7 +317,7 @@
     </section>
 
     <!-- SEÇÃO SOBRE -->
-    <section id="sobre" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-surface">
+    <section id="sobre" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-surface border-t border-white/5">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             
             <div class="reveal img-wrapper w-full max-w-md mx-auto lg:mx-0">
@@ -343,7 +343,7 @@
                     </p>
                 </div>
 
-                <div class="mt-10 pt-10 border-t border-white/15 reveal stagger-6">
+                <div class="mt-10 pt-10 border-t border-white/10 reveal stagger-6">
                     <blockquote class="font-serif text-2xl italic text-brand-light mb-4">
                         "O advogado criminal moderno não pode jogar com o regulamento debaixo do braço, precisa ir a campo em busca de informações para funcionar como coprodutor da decisão penal."
                     </blockquote>
@@ -361,32 +361,32 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-1">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-1">
                     <i class="ph ph-scales text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Defesa em Inquérito e Ação Penal</h3>
                     <p class="text-sm text-brand-light/75 font-light">Atuação combativa e estratégica desde a fase investigatória policial até a sentença em juízo.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-2">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-2">
                     <i class="ph ph-lock text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Prisões e Audiência de Custódia</h3>
                     <p class="text-sm text-brand-light/75 font-light">Atendimento imediato para análise de legalidade da prisão e pedidos de liberdade provisória.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-3">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-3">
                     <i class="ph ph-gavel text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Tribunal do Júri</h3>
                     <p class="text-sm text-brand-light/75 font-light">Defesa técnica e oratória especializada para julgamentos de crimes dolosos contra a vida.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-4">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-4">
                     <i class="ph ph-briefcase text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Crimes Econômicos e Empresariais</h3>
                     <p class="text-sm text-brand-light/75 font-light">Defesa de executivos e empresas em crimes financeiros, tributários e lavagem de capitais.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-5">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-5">
                     <i class="ph ph-scroll text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Habeas Corpus e Recursos</h3>
                     <p class="text-sm text-brand-light/75 font-light">Impetração de HC e atuação perante Tribunais Estaduais, STJ e STF.</p>
                 </div>
-                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/60 transition-colors reveal stagger-6">
+                <div class="bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-6">
                     <i class="ph ph-siren text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Atendimento em Delegacia</h3>
                     <p class="text-sm text-brand-light/75 font-light">Acompanhamento de flagrantes e depoimentos 24 horas para garantia de prerrogativas.</p>
@@ -395,7 +395,7 @@
         </div>
     </section>
 
-    <section id="destaques" class="py-24 lg:py-32 px-6 lg:px-12 overflow-hidden bg-brand-surface">
+    <section id="destaques" class="py-24 lg:py-32 px-6 lg:px-12 overflow-hidden bg-brand-surface border-t border-white/5">
         <div class="max-w-7xl mx-auto">
             <div class="flex justify-between items-end mb-16">
                 <div>
@@ -403,10 +403,10 @@
                     <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Destaques da Atuação</h2>
                 </div>
                 <div class="hidden md:flex gap-4 reveal stagger-2">
-                    <button id="prev-btn" class="w-12 h-12 border border-white/25 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Anterior">
+                    <button id="prev-btn" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Anterior">
                         <i class="ph ph-caret-left"></i>
                     </button>
-                    <button id="next-btn" class="w-12 h-12 border border-white/25 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Próximo">
+                    <button id="next-btn" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Próximo">
                         <i class="ph ph-caret-right"></i>
                     </button>
                 </div>
@@ -472,7 +472,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <a href="https://lnkd.in/d2q-dAdC" target="_blank" class="group block cursor-pointer reveal stagger-1 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
+                <a href="https://lnkd.in/d2q-dAdC" target="_blank" class="group block cursor-pointer reveal stagger-1 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/70 transition-colors">
                     <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                         <div class="w-full h-full bg-[image:var(--pub-1-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                     </div>
@@ -482,7 +482,7 @@
                     <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Leia o artigo <i class="ph ph-arrow-up-right"></i></span>
                 </a>
                 
-                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-2 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
+                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-2 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/70 transition-colors">
                     <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                         <div class="w-full h-full bg-[image:var(--pub-2-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                     </div>
@@ -492,7 +492,7 @@
                     <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Ver no LinkedIn <i class="ph ph-arrow-up-right"></i></span>
                 </a>
 
-                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-3 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/60 transition-colors">
+                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-3 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/70 transition-colors">
                     <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                         <div class="w-full h-full bg-[image:var(--pub-3-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                     </div>
@@ -516,7 +516,7 @@
 
                 <div class="space-y-6 reveal stagger-3">
                     <a href="https://wa.me/5521992098888" target="_blank" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
-                        <div class="w-12 h-12 bg-white/10 flex items-center justify-center rounded-full"><i class="ph ph-whatsapp text-2xl"></i></div>
+                        <div class="w-12 h-12 bg-brand-surface border border-white/10 flex items-center justify-center rounded-full"><i class="ph ph-whatsapp text-2xl"></i></div>
                         <div>
                             <p class="text-xs text-brand-light/60 uppercase tracking-widest">Plantão / WhatsApp</p>
                             <p class="font-medium">(21) 9 9209-8888</p>
@@ -524,7 +524,7 @@
                     </a>
                     
                     <a href="mailto:contato@gabrielsoares-adv.com.br" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
-                        <div class="w-12 h-12 bg-white/10 flex items-center justify-center rounded-full"><i class="ph ph-envelope-simple text-2xl"></i></div>
+                        <div class="w-12 h-12 bg-brand-surface border border-white/10 flex items-center justify-center rounded-full"><i class="ph ph-envelope-simple text-2xl"></i></div>
                         <div>
                             <p class="text-xs text-brand-light/60 uppercase tracking-widest">E-mail Corporativo</p>
                             <p class="font-medium">contato@gabrielsoares-adv.com.br</p>
@@ -533,10 +533,10 @@
                 </div>
 
                 <div class="mt-12 flex gap-4 reveal stagger-4">
-                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="w-10 h-10 border border-white/25 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="LinkedIn">
+                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="w-10 h-10 border border-white/20 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="LinkedIn">
                         <i class="ph ph-linkedin-logo text-xl"></i>
                     </a>
-                    <a href="https://www.instagram.com/gsadvcrim/" target="_blank" class="w-10 h-10 border border-white/25 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Instagram">
+                    <a href="https://www.instagram.com/gsadvcrim/" target="_blank" class="w-10 h-10 border border-white/20 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Instagram">
                         <i class="ph ph-instagram-logo text-xl"></i>
                     </a>
                 </div>
@@ -547,15 +547,15 @@
                 <form id="wpp-form" class="space-y-6">
                     <div>
                         <label for="nome" class="block text-xs uppercase tracking-widest text-brand-light/60 mb-2">Nome Completo</label>
-                        <input type="text" id="nome" required class="w-full bg-transparent border-b border-white/25 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20" placeholder="Seu nome">
+                        <input type="text" id="nome" required class="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20" placeholder="Seu nome">
                     </div>
                     <div>
                         <label for="telefone" class="block text-xs uppercase tracking-widest text-brand-light/60 mb-2">Telefone</label>
-                        <input type="tel" id="telefone" required class="w-full bg-transparent border-b border-white/25 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20" placeholder="(21) 90000-0000">
+                        <input type="tel" id="telefone" required class="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20" placeholder="(21) 90000-0000">
                     </div>
                     <div>
                         <label for="mensagem" class="block text-xs uppercase tracking-widest text-brand-light/60 mb-2">Breve relato do caso</label>
-                        <textarea id="mensagem" rows="3" required class="w-full bg-transparent border-b border-white/25 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20 resize-none" placeholder="Escreva resumidamente sobre o que se trata..."></textarea>
+                        <textarea id="mensagem" rows="3" required class="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20 resize-none" placeholder="Escreva resumidamente sobre o que se trata..."></textarea>
                     </div>
                     <button type="submit" class="w-full bg-brand-accent text-white font-bold uppercase tracking-wider py-4 hover:bg-white hover:text-brand-dark transition-colors flex justify-center items-center gap-2">
                         <i class="ph ph-whatsapp text-xl"></i> Enviar via WhatsApp
