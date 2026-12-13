@@ -544,7 +544,7 @@
         window.addEventListener('scroll', () => {
             const scroll = window.scrollY;
             if (scroll < window.innerHeight) {
-                heroBg.style.transform = translateY(${scroll * 0.5}px);
+                heroBg.style.transform = `translateY(${scroll * 0.5}px)`;
             }
         });
 
@@ -583,10 +583,10 @@
             const tel = document.getElementById('telefone').value;
             const msg = document.getElementById('mensagem').value;
             
-            const texto = *Novo Contato via Site*%0A%0A*Nome:* ${nome}%0A*Telefone:* ${tel}%0A*Mensagem:* ${msg};
+            const texto = `*Novo Contato via Site*%0A%0A*Nome:* ${nome}%0A*Telefone:* ${tel}%0A*Mensagem:* ${msg}`;
             const numero = '5521992098888'; 
             
-            window.open(https://wa.me/${numero}?text=${texto}, '_blank');
+            window.open(`https://wa.me/${numero}?text=${texto}`, '_blank');
         });
     </script>
 </body>
