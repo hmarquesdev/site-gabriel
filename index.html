@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel Soares | Advocacia Criminal</title>
-    <meta name="description" content="Advocacia Criminal especializada, técnica e artesanal no Rio de Janeiro. Atuação em atendimento em delegacias, audiência de custódia, inquéritos, ações penais e Tribunal do Júri.">
+    <meta name="description" content="Advocacia Criminal especializada, técnica e artesanal no Rio de Janeiro. Atuação em procedimentos investigativos, processos criminais, audiência de custódia e Tribunal do Júri.">
     
     <!-- Favicon Monograma GS -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23133042'/%3E%3Crect x='3' y='3' width='58' height='58' rx='10' fill='none' stroke='%23A97A46' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='28' fill='%23A97A46'%3EGS%3C/text%3E%3C/svg%3E">
@@ -119,15 +119,18 @@
         }
 
         /* =========================================================
-           ANIMAÇÃO 2 (ABERTURA DO TOPO - LATERAIS DO SITE)
+           ANIMAÇÃO 2 (ABERTURA DO TOPO - CHEGADA LENTA E PROGRESSIVA)
            ========================================================= */
         @keyframes slideFromLeft {
             0% {
                 opacity: 0;
-                transform: translateX(-35vw);
+                transform: translateX(-30vw);
             }
-            45% {
-                opacity: 0.45;
+            35% {
+                opacity: 0.25;
+            }
+            70% {
+                opacity: 0.75;
             }
             100% {
                 opacity: 1;
@@ -138,10 +141,13 @@
         @keyframes slideFromRight {
             0% {
                 opacity: 0;
-                transform: translateX(35vw);
+                transform: translateX(30vw);
             }
-            45% {
-                opacity: 0.45;
+            35% {
+                opacity: 0.25;
+            }
+            70% {
+                opacity: 0.75;
             }
             100% {
                 opacity: 1;
@@ -151,20 +157,20 @@
 
         .hero-enter-left {
             opacity: 0;
-            animation: slideFromLeft 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: slideFromLeft 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             will-change: opacity, transform;
         }
 
         .hero-enter-right {
             opacity: 0;
-            animation: slideFromRight 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: slideFromRight 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             will-change: opacity, transform;
         }
 
-        .hero-delay-1 { animation-delay: 0.10s; }
-        .hero-delay-2 { animation-delay: 0.30s; }
-        .hero-delay-3 { animation-delay: 0.55s; }
-        .hero-delay-4 { animation-delay: 0.75s; }
+        .hero-delay-1 { animation-delay: 0.15s; }
+        .hero-delay-2 { animation-delay: 0.45s; }
+        .hero-delay-3 { animation-delay: 0.95s; }
+        .hero-delay-4 { animation-delay: 1.35s; }
 
         /* =========================================================
            ANIMAÇÃO 1 (FADE PROGRESSIVO + SINCRONIA NA ROLAGEM)
@@ -383,18 +389,18 @@
                 <div class="lg:col-span-2 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-3">
                     <i class="ph ph-scales text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Procedimentos investigatórios e processos criminais</h3>
-                    <p class="text-sm text-brand-light/75 font-light">Atuação jurídica marcada pela firmeza pelo senso de urgência.</p>
+                    <p class="text-sm text-brand-light/75 font-light">Atuação jurídica marcada pela firmeza e pelo senso de urgência.</p>
                 </div>
 
                 <!-- 4ª Caixinha -->
-                <div class="lg:col-span-3 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-4">
+                <div class="lg:col-span-2 lg:col-start-2 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-4">
                     <i class="ph ph-gavel text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Tribunal do Júri</h3>
                     <p class="text-sm text-brand-light/75 font-light">Defesa técnica e oratória especializada para julgamentos de crimes dolosos contra a vida.</p>
                 </div>
 
                 <!-- 5ª Caixinha -->
-                <div class="md:col-span-2 lg:col-span-3 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-5">
+                <div class="lg:col-span-2 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-5">
                     <i class="ph ph-scroll text-4xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-medium mb-3">Habeas Corpus e Recursos</h3>
                     <p class="text-sm text-brand-light/75 font-light">Impetração de HC e atuação perante Tribunais Estaduais, STJ e STF.</p>
