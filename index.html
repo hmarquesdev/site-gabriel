@@ -52,7 +52,8 @@
             --color-text: #F3F4F6; 
             --color-accent: #A97A46; 
             
-            --hero-bg: url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?q=80&w=2070&auto=format&fit=crop'); 
+            --hero-bg: url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?q=80&w=2070&auto=format&fit=crop');
+            --books-bg: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2070&auto=format&fit=crop');
             
             /* Imagens das Publicações */
             --pub-1-img: url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80');
@@ -70,6 +71,35 @@
             color: var(--color-text);
             scroll-behavior: smooth;
             -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================================
+           FUNDO DE LIVROS COM TRANSPARÊNCIA (DO "SOBRE" ATÉ O RODAPÉ)
+           ========================================================= */
+        .books-backdrop {
+            background-image: var(--books-bg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .books-backdrop {
+                background-attachment: scroll;
+            }
+        }
+
+        .section-glass-surface {
+            background-color: rgba(14, 36, 51, 0.84);
+        }
+
+        .section-glass-dark {
+            background-color: rgba(19, 48, 66, 0.82);
+        }
+
+        .section-glass-deep {
+            background-color: rgba(9, 24, 34, 0.90);
         }
 
         #scroll-progress {
@@ -339,7 +369,7 @@
             width: 100%;
             height: 420px; 
             overflow: hidden;
-            background-color: var(--color-deep); 
+            background-color: rgba(9, 24, 34, 0.9); 
         }
         .crossfade-slide {
             position: absolute;
@@ -435,6 +465,7 @@
         <a href="#contato" class="mobile-link font-serif text-3xl text-brand-accent mt-4">Fale Comigo</a>
     </div>
 
+    <!-- HOME (INTACTA COM A PAISAGEM ORIGINAL) -->
     <section id="inicio" class="relative w-full min-h-[100svh] flex flex-col justify-center items-center text-center px-4 pt-28 pb-24 md:pt-20 md:pb-16 overflow-hidden">
         <div class="hero-bg-container">
             <div id="hero-bg" class="hero-bg"></div>
@@ -458,273 +489,282 @@
         </div>
     </section>
 
-    <!-- SEÇÃO SOBRE -->
-    <section id="sobre" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-surface border-t border-white/5">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            
-            <div class="reveal img-wrapper w-full max-w-md mx-auto lg:mx-0">
-                <img src="GSADV2.JPG" alt="Gabriel Soares - Advogado Criminalista" class="w-full aspect-[4/5] object-cover object-top bg-brand-deep transition-all duration-700 shadow-xl rounded">
-            </div>
+    <!-- RESTANTE DO SITE COM FUNDO DE LIVROS E OPACIDADE -->
+    <div class="books-backdrop">
 
-            <div>
-                <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">O Advogado</span>
-                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8 reveal stagger-1">Gabriel Soares</h2>
+        <!-- SEÇÃO SOBRE -->
+        <section id="sobre" class="py-24 lg:py-32 px-6 lg:px-12 section-glass-surface border-t border-white/5">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 
-                <div class="space-y-6 text-brand-light/85 font-light leading-relaxed">
-                    <p class="reveal stagger-2">
-                        Gabriel Soares Gomes formou-se em Direito pela Universidade Cândido Mendes (UCAM) em 2020. No ano seguinte, ingressou no tradicional curso de especialização em Direito Penal e Criminologia do Instituto de Criminologia e Política Criminal (ICPC), fundado e presidido pelo Professor Juarez Cirino dos Santos.
-                    </p>
-                    <p class="reveal stagger-3">
-                        O senso de oportunidade e o compromisso permanente com o aprimoramento teórico levaram-no a cursar, ainda, outras duas especializações: advocacia criminal, oferecida pela Universidade do Estado do Rio de Janeiro (UERJ), e Ciências Criminais, oferecida pela Faculdade Instituto do Rio de Janeiro (FIURJ).
-                    </p>
-                    <p class="reveal stagger-4">
-                        A nível de participação institucional, Gabriel Soares é membro da Sociedade dos Advogados Criminais do Estado do Rio de Janeiro (SACERJ), fundada por Evandro Lins e Silva e Evaristo de Moraes Filho, imortais da advocacia brasileira.
-                    </p>
-                    <p class="reveal stagger-5">
-                        É um dos coordenadores do Escritório Modelo Nilo Batista, iniciativa que oferece assistência jurídico-penal especializada e gratuita à população empobrecida do Rio de Janeiro.
-                    </p>
-                    <p class="reveal stagger-6">
-                        Por fim, é associado ao Instituto Brasileiro de Ciências Criminais (IBCCRIM).
-                    </p>
+                <div class="reveal img-wrapper w-full max-w-md mx-auto lg:mx-0">
+                    <img src="GSADV2.JPG" alt="Gabriel Soares - Advogado Criminalista" class="w-full aspect-[4/5] object-cover object-top bg-brand-deep transition-all duration-700 shadow-xl rounded">
                 </div>
 
-                <div class="mt-10 pt-10 border-t border-white/10 reveal stagger-6">
-                    <blockquote class="font-serif text-2xl italic text-brand-light mb-4">
-                        "O advogado criminal moderno não pode jogar com o regulamento debaixo do braço, precisa ir a campo em busca de informações para funcionar como coprodutor da decisão penal."
-                    </blockquote>
-                    <p class="text-sm font-bold tracking-widest text-brand-accent mt-4">OAB/RJ 251.707</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO ÁREAS DE ATUAÇÃO COM MOLDURA E LINHAS VINDO DEVAGAR DOS LADOS -->
-    <section id="atuacao" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-dark overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16 reveal">
-                <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold">Especialidades</span>
-                <h2 class="font-serif text-4xl md:text-5xl mt-4">Áreas de Atuação</h2>
-                <span class="line-divider max-w-xs mx-auto mt-6"></span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-                <!-- 1ª Caixinha -->
-                <div class="draw-frame from-left bg-brand-surface p-8 md:p-10 lg:p-12 flex flex-col justify-between">
-                    <span class="frame-line frame-line-top"></span>
-                    <span class="frame-line frame-line-right"></span>
-                    <span class="frame-line frame-line-bottom"></span>
-                    <span class="frame-line frame-line-left"></span>
-                    <div>
-                        <h3 class="text-2xl font-serif font-bold text-brand-light mb-4">Direito Penal Empresarial</h3>
-                        <span class="line-divider mb-6"></span>
-                        <p class="text-base text-brand-light/85 font-light leading-relaxed">
-                            A experiência adquirida em um dos escritórios de advocacia criminal mais tradicionais do país ampliou o horizonte de atuação do advogado Gabriel Soares, que passou a oferecer serviços jurídicos a empresas, seus executivos e colaboradores, tanto na condição de vítimas quanto na de investigados por crimes de qualquer natureza.
+                <div>
+                    <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">O Advogado</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8 reveal stagger-1">Gabriel Soares</h2>
+                    
+                    <div class="space-y-6 text-brand-light/90 font-light leading-relaxed">
+                        <p class="reveal stagger-2">
+                            Gabriel Soares Gomes formou-se em Direito pela Universidade Cândido Mendes (UCAM) em 2020. No ano seguinte, ingressou no tradicional curso de especialização em Direito Penal e Criminologia do Instituto de Criminologia e Política Criminal (ICPC), fundado e presidido pelo Professor Juarez Cirino dos Santos.
+                        </p>
+                        <p class="reveal stagger-3">
+                            O senso de oportunidade e o compromisso permanente com o aprimoramento teórico levaram-no a cursar, ainda, outras duas especializações: advocacia criminal, oferecida pela Universidade do Estado do Rio de Janeiro (UERJ), e Ciências Criminais, oferecida pela Faculdade Instituto do Rio de Janeiro (FIURJ).
+                        </p>
+                        <p class="reveal stagger-4">
+                            A nível de participação institucional, Gabriel Soares é membro da Sociedade dos Advogados Criminais do Estado do Rio de Janeiro (SACERJ), fundada por Evandro Lins e Silva e Evaristo de Moraes Filho, imortais da advocacia brasileira.
+                        </p>
+                        <p class="reveal stagger-5">
+                            É um dos coordenadores do Escritório Modelo Nilo Batista, iniciativa que oferece assistência jurídico-penal especializada e gratuita à população empobrecida do Rio de Janeiro.
+                        </p>
+                        <p class="reveal stagger-6">
+                            Por fim, é associado ao Instituto Brasileiro de Ciências Criminais (IBCCRIM).
                         </p>
                     </div>
-                </div>
 
-                <!-- 2ª Caixinha -->
-                <div class="draw-frame from-right bg-brand-surface p-8 md:p-10 lg:p-12 flex flex-col justify-between">
-                    <span class="frame-line frame-line-top"></span>
-                    <span class="frame-line frame-line-right"></span>
-                    <span class="frame-line frame-line-bottom"></span>
-                    <span class="frame-line frame-line-left"></span>
-                    <div>
-                        <h3 class="text-2xl font-serif font-bold text-brand-light mb-4">Direito Penal clássico</h3>
-                        <span class="line-divider mb-6"></span>
-                        <p class="text-base text-brand-light/85 font-light leading-relaxed">
-                            Gabriel Soares representa, com firmeza e senso de urgência, os interesses jurídicos de pessoas investigadas, processadas ou vítimas de crimes, em todas as instâncias e em todo o território nacional.
-                        </p>
+                    <div class="mt-10 pt-10 border-t border-white/15 reveal stagger-6">
+                        <blockquote class="font-serif text-2xl italic text-brand-light mb-4">
+                            "O advogado criminal moderno não pode jogar com o regulamento debaixo do braço, precisa ir a campo em busca de informações para funcionar como coprodutor da decisão penal."
+                        </blockquote>
+                        <p class="text-sm font-bold tracking-widest text-brand-accent mt-4">OAB/RJ 251.707</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="destaques" class="py-24 lg:py-32 px-6 lg:px-12 overflow-hidden bg-brand-surface border-t border-white/5">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex justify-between items-end mb-16">
-                <div>
-                    <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Na Prática</span>
-                    <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Destaques da Atuação</h2>
-                </div>
-                <div class="hidden md:flex gap-4 reveal stagger-2">
-                    <button id="prev-btn" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Anterior">
-                        <i class="ph ph-caret-left"></i>
-                    </button>
-                    <button id="next-btn" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Próximo">
-                        <i class="ph ph-caret-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scroll scroll-smooth pb-4">
-                
-                <!-- Item 1 -->
-                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col reveal stagger-1">
-                    <div class="crossfade-box">
-                        <img src="GSADV8.jpg" class="crossfade-slide anim-reducao-1" alt="Redução de Danos 1">
-                        <img src="GSADV9.jpg" class="crossfade-slide anim-reducao-2" alt="Redução de Danos 2">
-                        <img src="GSADV10.jpg" class="crossfade-slide anim-reducao-3" alt="Redução de Danos 3">
-                    </div>
-                    <div class="p-8 flex-grow">
-                        <p class="text-xs text-brand-accent mb-3 uppercase tracking-wider">Reflexão</p>
-                        <h3 class="text-xl font-serif mb-4">A advocacia criminal também é feita de redução de danos</h3>
-                        <p class="text-sm text-brand-light/75 font-light">Uma visão humana sobre o papel do advogado não apenas na busca pela absolvição, mas na garantia da dignidade e mitigação dos impactos do sistema penal.</p>
-                    </div>
+        <!-- SEÇÃO ÁREAS DE ATUAÇÃO COM MOLDURA E LINHAS VINDO DEVAGAR DOS LADOS -->
+        <section id="atuacao" class="py-24 lg:py-32 px-6 lg:px-12 section-glass-dark overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold">Especialidades</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mt-4">Áreas de Atuação</h2>
+                    <span class="line-divider max-w-xs mx-auto mt-6"></span>
                 </div>
 
-                <!-- Item 2 -->
-                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col reveal stagger-2">
-                    <div class="crossfade-box">
-                        <img src="GSADV3.jpg" class="crossfade-slide anim-juri-1" alt="Júri 1">
-                        <img src="GSADV4.jpg" class="crossfade-slide anim-juri-2" alt="Júri 2">
-                    </div>
-                    <div class="p-8 flex-grow">
-                        <p class="text-xs text-brand-accent mb-3 uppercase tracking-wider">Tribunal do Júri</p>
-                        <h3 class="text-xl font-serif mb-4">Primeiro Júri de 2024 finalizado com dupla absolvição</h3>
-                        <p class="text-sm text-brand-light/75 font-light">Atuação incisiva no plenário que garantiu a vitória da tese defensiva e a liberdade reconhecida pelo conselho de sentença.</p>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark border border-white/10 flex flex-col reveal stagger-3">
-                    <div class="crossfade-box">
-                        <img src="GSADV11.jpg" class="crossfade-slide anim-sust-1" alt="Sustentação Oral 1">
-                        <img src="GSADV12.jpg" class="crossfade-slide anim-sust-2" alt="Sustentação Oral 2">
-                    </div>
-                    <div class="p-8 flex-grow">
-                        <p class="text-xs text-brand-accent mb-3 uppercase tracking-wider">Sustentação Oral</p>
-                        <h3 class="text-xl font-serif mb-4">Com a palavra, a defesa.</h3>
-                        <p class="text-sm text-brand-light/75 font-light">O uso estratégico da tribuna para dar voz àqueles que o Estado tenta silenciar. A oratória como ferramenta de justiça.</p>
-                    </div>
-                </div>
-
-            </div>
-            <p class="text-center text-xs text-brand-light/50 mt-4 md:hidden">Deslize para ver mais <i class="ph ph-arrows-left-right ml-1"></i></p>
-        </div>
-    </section>
-
-    <section id="publicacoes" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-dark">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
-                <div>
-                    <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Produção Intelectual</span>
-                    <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Artigos e Reflexões</h2>
-                </div>
-                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="text-sm uppercase tracking-wider text-brand-accent hover:text-white transition-colors mt-6 md:mt-0 flex items-center gap-2 border-b border-brand-accent pb-1 reveal stagger-2">
-                    Ver todos no LinkedIn <i class="ph ph-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <a href="https://lnkd.in/d2q-dAdC" target="_blank" class="group block cursor-pointer reveal stagger-1 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/70 transition-colors">
-                    <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
-                        <div class="w-full h-full bg-[image:var(--pub-1-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
-                    </div>
-                    <p class="text-xs text-brand-accent mb-2 uppercase tracking-wider">Direito Penal</p>
-                    <h3 class="text-xl font-serif mb-3 group-hover:text-brand-accent transition-colors">Uma nova lei de crimes financeiros para um país que mudou</h3>
-                    <p class="text-sm text-brand-light/75 font-light line-clamp-3 mb-4">Análise sobre os desafios enfrentados pelo sistema penal diante das transformações do sistema financeiro brasileiro e novas tecnologias.</p>
-                    <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Leia o artigo <i class="ph ph-arrow-up-right"></i></span>
-                </a>
-                
-                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-2 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/70 transition-colors">
-                    <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
-                        <div class="w-full h-full bg-[image:var(--pub-2-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
-                    </div>
-                    <p class="text-xs text-brand-accent mb-2 uppercase tracking-wider">Investigação Defensiva</p>
-                    <h3 class="text-xl font-serif mb-3 group-hover:text-brand-accent transition-colors">A importância da atuação ativa da defesa técnica</h3>
-                    <p class="text-sm text-brand-light/75 font-light line-clamp-3 mb-4">Reflexões sobre a aula ministrada pelo Defensor Público Denis Sampaio acerca da necessidade de buscar informações como coprodutor da decisão penal.</p>
-                    <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Ver no LinkedIn <i class="ph ph-arrow-up-right"></i></span>
-                </a>
-
-                <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-3 bg-brand-surface p-6 border border-white/10 hover:border-brand-accent/70 transition-colors">
-                    <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
-                        <div class="w-full h-full bg-[image:var(--pub-3-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
-                    </div>
-                    <p class="text-xs text-brand-accent mb-2 uppercase tracking-wider">Provas Digitais</p>
-                    <h3 class="text-xl font-serif mb-3 group-hover:text-brand-accent transition-colors">Falhas do Estado e a preservação de provas digitais</h3>
-                    <p class="text-sm text-brand-light/75 font-light line-clamp-3 mb-4">Como identificar falhas no manejo de provas digitais para construir uma defesa ética diante da realidade tecnológica atual.</p>
-                    <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Ver no LinkedIn <i class="ph ph-arrow-up-right"></i></span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="contato" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-dark border-t border-white/10">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div>
-                <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Atendimento</span>
-                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8 reveal stagger-1">Fale Conosco</h2>
-                <p class="text-brand-light/75 font-light mb-12 reveal stagger-2">
-                    Para agendar uma consulta sigilosa ou relatar emergências, utilize os canais abaixo ou preencha o formulário para iniciar o contato via WhatsApp.
-                </p>
-
-                <div class="space-y-6 reveal stagger-3">
-                    <a href="https://wa.me/5521992098888" target="_blank" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
-                        <div class="w-12 h-12 bg-brand-surface border border-white/10 flex items-center justify-center rounded-full"><i class="ph ph-whatsapp text-2xl"></i></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                    <!-- 1ª Caixinha -->
+                    <div class="draw-frame from-left bg-brand-surface/85 backdrop-blur-sm p-8 md:p-10 lg:p-12 flex flex-col justify-between">
+                        <span class="frame-line frame-line-top"></span>
+                        <span class="frame-line frame-line-right"></span>
+                        <span class="frame-line frame-line-bottom"></span>
+                        <span class="frame-line frame-line-left"></span>
                         <div>
-                            <p class="text-xs text-brand-light/60 uppercase tracking-widest">Plantão / WhatsApp</p>
-                            <p class="font-medium">(21) 9 9209-8888</p>
+                            <h3 class="text-2xl font-serif font-bold text-brand-light mb-4">Direito Penal Empresarial</h3>
+                            <span class="line-divider mb-6"></span>
+                            <p class="text-base text-brand-light/90 font-light leading-relaxed">
+                                A experiência adquirida em um dos escritórios de advocacia criminal mais tradicionais do país ampliou o horizonte de atuação do advogado Gabriel Soares, que passou a oferecer serviços jurídicos a empresas, seus executivos e colaboradores, tanto na condição de vítimas quanto na de investigados por crimes de qualquer natureza.
+                            </p>
                         </div>
+                    </div>
+
+                    <!-- 2ª Caixinha -->
+                    <div class="draw-frame from-right bg-brand-surface/85 backdrop-blur-sm p-8 md:p-10 lg:p-12 flex flex-col justify-between">
+                        <span class="frame-line frame-line-top"></span>
+                        <span class="frame-line frame-line-right"></span>
+                        <span class="frame-line frame-line-bottom"></span>
+                        <span class="frame-line frame-line-left"></span>
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-light mb-4">Direito Penal clássico</h3>
+                            <span class="line-divider mb-6"></span>
+                            <p class="text-base text-brand-light/90 font-light leading-relaxed">
+                                Gabriel Soares representa, com firmeza e senso de urgência, os interesses jurídicos de pessoas investigadas, processadas ou vítimas de crimes, em todas as instâncias e em todo o território nacional.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DESTAQUES -->
+        <section id="destaques" class="py-24 lg:py-32 px-6 lg:px-12 overflow-hidden section-glass-surface border-t border-white/10">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-end mb-16">
+                    <div>
+                        <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Na Prática</span>
+                        <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Destaques da Atuação</h2>
+                    </div>
+                    <div class="hidden md:flex gap-4 reveal stagger-2">
+                        <button id="prev-btn" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Anterior">
+                            <i class="ph ph-caret-left"></i>
+                        </button>
+                        <button id="next-btn" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Próximo">
+                            <i class="ph ph-caret-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scroll scroll-smooth pb-4">
+                    
+                    <!-- Item 1 -->
+                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/85 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-1">
+                        <div class="crossfade-box">
+                            <img src="GSADV8.jpg" class="crossfade-slide anim-reducao-1" alt="Redução de Danos 1">
+                            <img src="GSADV9.jpg" class="crossfade-slide anim-reducao-2" alt="Redução de Danos 2">
+                            <img src="GSADV10.jpg" class="crossfade-slide anim-reducao-3" alt="Redução de Danos 3">
+                        </div>
+                        <div class="p-8 flex-grow">
+                            <p class="text-xs text-brand-accent mb-3 uppercase tracking-wider">Reflexão</p>
+                            <h3 class="text-xl font-serif mb-4">A advocacia criminal também é feita de redução de danos</h3>
+                            <p class="text-sm text-brand-light/85 font-light">Uma visão humana sobre o papel do advogado não apenas na busca pela absolvição, mas na garantia da dignidade e mitigação dos impactos do sistema penal.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/85 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-2">
+                        <div class="crossfade-box">
+                            <img src="GSADV3.jpg" class="crossfade-slide anim-juri-1" alt="Júri 1">
+                            <img src="GSADV4.jpg" class="crossfade-slide anim-juri-2" alt="Júri 2">
+                        </div>
+                        <div class="p-8 flex-grow">
+                            <p class="text-xs text-brand-accent mb-3 uppercase tracking-wider">Tribunal do Júri</p>
+                            <h3 class="text-xl font-serif mb-4">Primeiro Júri de 2024 finalizado com dupla absolvição</h3>
+                            <p class="text-sm text-brand-light/85 font-light">Atuação incisiva no plenário que garantiu a vitória da tese defensiva e a liberdade reconhecida pelo conselho de sentença.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/85 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-3">
+                        <div class="crossfade-box">
+                            <img src="GSADV11.jpg" class="crossfade-slide anim-sust-1" alt="Sustentação Oral 1">
+                            <img src="GSADV12.jpg" class="crossfade-slide anim-sust-2" alt="Sustentação Oral 2">
+                        </div>
+                        <div class="p-8 flex-grow">
+                            <p class="text-xs text-brand-accent mb-3 uppercase tracking-wider">Sustentação Oral</p>
+                            <h3 class="text-xl font-serif mb-4">Com a palavra, a defesa.</h3>
+                            <p class="text-sm text-brand-light/85 font-light">O uso estratégico da tribuna para dar voz àqueles que o Estado tenta silenciar. A oratória como ferramenta de justiça.</p>
+                        </div>
+                    </div>
+
+                </div>
+                <p class="text-center text-xs text-brand-light/60 mt-4 md:hidden">Deslize para ver mais <i class="ph ph-arrows-left-right ml-1"></i></p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PUBLICAÇÕES -->
+        <section id="publicacoes" class="py-24 lg:py-32 px-6 lg:px-12 section-glass-dark">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                    <div>
+                        <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Produção Intelectual</span>
+                        <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Artigos e Reflexões</h2>
+                    </div>
+                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="text-sm uppercase tracking-wider text-brand-accent hover:text-white transition-colors mt-6 md:mt-0 flex items-center gap-2 border-b border-brand-accent pb-1 reveal stagger-2">
+                        Ver todos no LinkedIn <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <a href="https://lnkd.in/d2q-dAdC" target="_blank" class="group block cursor-pointer reveal stagger-1 bg-brand-surface/85 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
+                        <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
+                            <div class="w-full h-full bg-[image:var(--pub-1-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
+                        </div>
+                        <p class="text-xs text-brand-accent mb-2 uppercase tracking-wider">Direito Penal</p>
+                        <h3 class="text-xl font-serif mb-3 group-hover:text-brand-accent transition-colors">Uma nova lei de crimes financeiros para um país que mudou</h3>
+                        <p class="text-sm text-brand-light/85 font-light line-clamp-3 mb-4">Análise sobre os desafios enfrentados pelo sistema penal diante das transformações do sistema financeiro brasileiro e novas tecnologias.</p>
+                        <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Leia o artigo <i class="ph ph-arrow-up-right"></i></span>
                     </a>
                     
-                    <a href="mailto:contato@gabrielsoares-adv.com.br" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
-                        <div class="w-12 h-12 bg-brand-surface border border-white/10 flex items-center justify-center rounded-full"><i class="ph ph-envelope-simple text-2xl"></i></div>
-                        <div>
-                            <p class="text-xs text-brand-light/60 uppercase tracking-widest">E-mail Corporativo</p>
-                            <p class="font-medium">contato@gabrielsoares-adv.com.br</p>
+                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-2 bg-brand-surface/85 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
+                        <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
+                            <div class="w-full h-full bg-[image:var(--pub-2-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                         </div>
+                        <p class="text-xs text-brand-accent mb-2 uppercase tracking-wider">Investigação Defensiva</p>
+                        <h3 class="text-xl font-serif mb-3 group-hover:text-brand-accent transition-colors">A importância da atuação ativa da defesa técnica</h3>
+                        <p class="text-sm text-brand-light/85 font-light line-clamp-3 mb-4">Reflexões sobre a aula ministrada pelo Defensor Público Denis Sampaio acerca da necessidade de buscar informações como coprodutor da decisão penal.</p>
+                        <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Ver no LinkedIn <i class="ph ph-arrow-up-right"></i></span>
+                    </a>
+
+                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-3 bg-brand-surface/85 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
+                        <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
+                            <div class="w-full h-full bg-[image:var(--pub-3-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
+                        </div>
+                        <p class="text-xs text-brand-accent mb-2 uppercase tracking-wider">Provas Digitais</p>
+                        <h3 class="text-xl font-serif mb-3 group-hover:text-brand-accent transition-colors">Falhas do Estado e a preservação de provas digitais</h3>
+                        <p class="text-sm text-brand-light/85 font-light line-clamp-3 mb-4">Como identificar falhas no manejo de provas digitais para construir uma defesa ética diante da realidade tecnológica atual.</p>
+                        <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Ver no LinkedIn <i class="ph ph-arrow-up-right"></i></span>
                     </a>
                 </div>
+            </div>
+        </section>
 
-                <div class="mt-12 flex gap-4 reveal stagger-4">
-                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="w-10 h-10 border border-white/20 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="LinkedIn">
-                        <i class="ph ph-linkedin-logo text-xl"></i>
-                    </a>
-                    <a href="https://www.instagram.com/gsadvcrim/" target="_blank" class="w-10 h-10 border border-white/20 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Instagram">
-                        <i class="ph ph-instagram-logo text-xl"></i>
-                    </a>
+        <!-- SEÇÃO CONTATO -->
+        <section id="contato" class="py-24 lg:py-32 px-6 lg:px-12 section-glass-surface border-t border-white/10">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Atendimento</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8 reveal stagger-1">Fale Conosco</h2>
+                    <p class="text-brand-light/85 font-light mb-12 reveal stagger-2">
+                        Para agendar uma consulta sigilosa ou relatar emergências, utilize os canais abaixo ou preencha o formulário para iniciar o contato via WhatsApp.
+                    </p>
+
+                    <div class="space-y-6 reveal stagger-3">
+                        <a href="https://wa.me/5521992098888" target="_blank" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
+                            <div class="w-12 h-12 bg-brand-deep/80 border border-white/15 flex items-center justify-center rounded-full"><i class="ph ph-whatsapp text-2xl"></i></div>
+                            <div>
+                                <p class="text-xs text-brand-light/70 uppercase tracking-widest">Plantão / WhatsApp</p>
+                                <p class="font-medium">(21) 9 9209-8888</p>
+                            </div>
+                        </a>
+                        
+                        <a href="mailto:contato@gabrielsoares-adv.com.br" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
+                            <div class="w-12 h-12 bg-brand-deep/80 border border-white/15 flex items-center justify-center rounded-full"><i class="ph ph-envelope-simple text-2xl"></i></div>
+                            <div>
+                                <p class="text-xs text-brand-light/70 uppercase tracking-widest">E-mail Corporativo</p>
+                                <p class="font-medium">contato@gabrielsoares-adv.com.br</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="mt-12 flex gap-4 reveal stagger-4">
+                        <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="w-10 h-10 border border-white/25 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="LinkedIn">
+                            <i class="ph ph-linkedin-logo text-xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/gsadvcrim/" target="_blank" class="w-10 h-10 border border-white/25 flex items-center justify-center rounded-full hover:bg-brand-accent hover:border-brand-accent hover:text-white transition-colors" aria-label="Instagram">
+                            <i class="ph ph-instagram-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-brand-dark/85 backdrop-blur-sm p-8 md:p-10 border border-white/15 reveal stagger-2">
+                    <h3 class="font-serif text-2xl mb-6">Iniciar Atendimento</h3>
+                    <form id="wpp-form" class="space-y-6">
+                        <div>
+                            <label for="nome" class="block text-xs uppercase tracking-widest text-brand-light/70 mb-2">Nome Completo</label>
+                            <input type="text" id="nome" required class="w-full bg-transparent border-b border-white/25 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/30" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label for="telefone" class="block text-xs uppercase tracking-widest text-brand-light/70 mb-2">Telefone</label>
+                            <input type="tel" id="telefone" required class="w-full bg-transparent border-b border-white/25 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/30" placeholder="(21) 90000-0000">
+                        </div>
+                        <div>
+                            <label for="mensagem" class="block text-xs uppercase tracking-widest text-brand-light/70 mb-2">Breve relato do caso</label>
+                            <textarea id="mensagem" rows="3" required class="w-full bg-transparent border-b border-white/25 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/30 resize-none" placeholder="Escreva resumidamente sobre o que se trata..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-accent text-white font-bold uppercase tracking-wider py-4 hover:bg-white hover:text-brand-dark transition-colors flex justify-center items-center gap-2">
+                            <i class="ph ph-whatsapp text-xl"></i> Enviar via WhatsApp
+                        </button>
+                        <p class="text-[10px] text-brand-light/60 text-center uppercase tracking-wider mt-4">Suas informações estão protegidas por sigilo profissional.</p>
+                    </form>
                 </div>
             </div>
+        </section>
 
-            <div class="bg-brand-surface p-8 md:p-10 border border-white/10 reveal stagger-2">
-                <h3 class="font-serif text-2xl mb-6">Iniciar Atendimento</h3>
-                <form id="wpp-form" class="space-y-6">
-                    <div>
-                        <label for="nome" class="block text-xs uppercase tracking-widest text-brand-light/60 mb-2">Nome Completo</label>
-                        <input type="text" id="nome" required class="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20" placeholder="Seu nome">
-                    </div>
-                    <div>
-                        <label for="telefone" class="block text-xs uppercase tracking-widest text-brand-light/60 mb-2">Telefone</label>
-                        <input type="tel" id="telefone" required class="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20" placeholder="(21) 90000-0000">
-                    </div>
-                    <div>
-                        <label for="mensagem" class="block text-xs uppercase tracking-widest text-brand-light/60 mb-2">Breve relato do caso</label>
-                        <textarea id="mensagem" rows="3" required class="w-full bg-transparent border-b border-white/20 pb-2 focus:outline-none focus:border-brand-accent text-brand-light transition-colors placeholder:text-white/20 resize-none" placeholder="Escreva resumidamente sobre o que se trata..."></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-brand-accent text-white font-bold uppercase tracking-wider py-4 hover:bg-white hover:text-brand-dark transition-colors flex justify-center items-center gap-2">
-                        <i class="ph ph-whatsapp text-xl"></i> Enviar via WhatsApp
-                    </button>
-                    <p class="text-[10px] text-brand-light/50 text-center uppercase tracking-wider mt-4">Suas informações estão protegidas por sigilo profissional.</p>
-                </form>
+        <!-- RODAPÉ -->
+        <footer class="section-glass-deep py-12 px-6 lg:px-12 border-t border-white/10">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <p class="font-serif text-xl font-bold tracking-wide text-brand-light">GABRIEL SOARES</p>
+                    <p class="text-xs text-brand-light/70 mt-1">Advocacia Criminal. Todos os direitos reservados.</p>
+                </div>
+                
+                <div class="flex gap-6 text-sm text-brand-light/70">
+                    <a href="#" class="hover:text-brand-accent transition-colors">Política de Privacidade</a>
+                    <a href="mailto:contato@gabrielsoares-adv.com.br" class="hover:text-brand-accent transition-colors">contato@gabrielsoares-adv.com.br</a>
+                </div>
             </div>
-        </div>
-    </section>
+        </footer>
 
-    <footer class="bg-brand-deep py-12 px-6 lg:px-12 border-t border-white/10">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-            <div>
-                <p class="font-serif text-xl font-bold tracking-wide text-brand-light">GABRIEL SOARES</p>
-                <p class="text-xs text-brand-light/60 mt-1">Advocacia Criminal. Todos os direitos reservados.</p>
-            </div>
-            
-            <div class="flex gap-6 text-sm text-brand-light/60">
-                <a href="#" class="hover:text-brand-accent transition-colors">Política de Privacidade</a>
-                <a href="mailto:contato@gabrielsoares-adv.com.br" class="hover:text-brand-accent transition-colors">contato@gabrielsoares-adv.com.br</a>
-            </div>
-        </div>
-    </footer>
+    </div>
 
     <!-- BOTÃO FLUTUANTE DO WHATSAPP (SEM ANIMAÇÃO PULANDO) -->
     <a href="https://wa.me/5521992098888" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30 hover:scale-110 hover:bg-green-400 transition-all z-50" aria-label="Falar no WhatsApp">
