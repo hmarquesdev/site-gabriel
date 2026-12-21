@@ -195,6 +195,93 @@
         .stagger-5 { transition-delay: 750ms; }
         .stagger-6 { transition-delay: 900ms; }
 
+        /* =========================================================
+           ANIMAÇÃO DE LINHAS & MOLDURA (ÁREAS DE ATUAÇÃO - WEB E MOBILE)
+           ========================================================= */
+        .draw-frame {
+            position: relative;
+        }
+
+        .frame-line {
+            position: absolute;
+            background-color: rgba(243, 244, 246, 0.5);
+            pointer-events: none;
+            z-index: 2;
+            will-change: transform;
+        }
+
+        .frame-line-top {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .frame-line-right {
+            top: 0;
+            right: 0;
+            width: 1px;
+            height: 100%;
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+        }
+
+        .frame-line-bottom {
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 1px;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+        }
+
+        .frame-line-left {
+            bottom: 0;
+            left: 0;
+            width: 1px;
+            height: 100%;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.75s;
+        }
+
+        .draw-frame.active .frame-line-top,
+        .draw-frame.active .frame-line-bottom {
+            transform: scaleX(1);
+        }
+
+        .draw-frame.active .frame-line-right,
+        .draw-frame.active .frame-line-left {
+            transform: scaleY(1);
+        }
+
+        /* Hover sutil no desktop destacando a moldura em dourado */
+        .draw-frame:hover .frame-line {
+            background-color: var(--color-accent);
+            transition: background-color 0.35s ease;
+        }
+
+        /* Linha horizontal divisória animada */
+        .line-divider {
+            display: block;
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(90deg, rgba(169, 122, 70, 0.9), rgba(243, 244, 246, 0.25));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+        }
+
+        .reveal.active .line-divider,
+        .draw-frame.active .line-divider {
+            transform: scaleX(1);
+        }
+
         .img-wrapper {
             position: relative;
         }
@@ -252,6 +339,10 @@
                 transform: none !important;
                 transition: none !important;
                 animation: none !important;
+            }
+            .frame-line, .line-divider {
+                transform: none !important;
+                transition: none !important;
             }
             .hero-bg { transition: none; transform: none !important; height: 100%; }
             .crossfade-slide { animation: none; opacity: 1; }
@@ -347,7 +438,7 @@
                         A nível de participação institucional, Gabriel Soares é membro da Sociedade dos Advogados Criminais do Estado do Rio de Janeiro (SACERJ), fundada por Evandro Lins e Silva e Evaristo de Moraes Filho, imortais da advocacia brasileira.
                     </p>
                     <p class="reveal stagger-5">
-                        É um dos coordenadores do Escritório Modelo Nilo Batista, projeto social que oferece assistência jurídico-penal especializada e gratuita à população empobrecida do Rio de Janeiro.
+                        É um dos coordenadores do Escritório Modelo Nilo Batista, iniciativa que oferece assistência jurídico-penal especializada e gratuita à população empobrecida do Rio de Janeiro.
                     </p>
                     <p class="reveal stagger-6">
                         Por fim, é associado ao Instituto Brasileiro de Ciências Criminais (IBCCRIM).
@@ -364,44 +455,43 @@
         </div>
     </section>
 
+    <!-- SEÇÃO ÁREAS DE ATUAÇÃO COM MOLDURA E LINHAS ANIMADAS -->
     <section id="atuacao" class="py-24 lg:py-32 px-6 lg:px-12 bg-brand-dark">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20">
-                <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold reveal">Especialidades</span>
-                <h2 class="font-serif text-4xl md:text-5xl mt-4 reveal stagger-1">Áreas de Atuação</h2>
+            <div class="text-center mb-16 reveal">
+                <span class="block text-brand-accent tracking-[0.2em] uppercase text-xs font-bold">Especialidades</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4">Áreas de Atuação</h2>
+                <span class="line-divider max-w-xs mx-auto mt-6"></span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
                 <!-- 1ª Caixinha -->
-                <div class="lg:col-span-2 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-1">
-                    <h3 class="text-xl font-medium mb-3">Atendimento em delegacias</h3>
-                    <p class="text-sm text-brand-light/75 font-light">Acompanhamento de prisão em flagrante e/ou depoimentos.</p>
+                <div class="draw-frame reveal stagger-1 bg-brand-surface p-8 md:p-10 lg:p-12 flex flex-col justify-between">
+                    <span class="frame-line frame-line-top"></span>
+                    <span class="frame-line frame-line-right"></span>
+                    <span class="frame-line frame-line-bottom"></span>
+                    <span class="frame-line frame-line-left"></span>
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold text-brand-light mb-4">Direito Penal Empresarial</h3>
+                        <span class="line-divider mb-6"></span>
+                        <p class="text-base text-brand-light/85 font-light leading-relaxed">
+                            A experiência adquirida em um dos escritórios de advocacia criminal mais tradicionais do país ampliou o horizonte de atuação do advogado Gabriel Soares, que passou a oferecer serviços jurídicos a empresas, seus executivos e colaboradores, tanto na condição de vítimas quanto na de investigados por crimes de qualquer natureza.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- 2ª Caixinha -->
-                <div class="lg:col-span-2 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-2">
-                    <h3 class="text-xl font-medium mb-3">Audiência de Custódia</h3>
-                    <p class="text-sm text-brand-light/75 font-light">Atuação estratégica para demonstrar a desnecessidade de imposição de prisão preventiva no curso do processo.</p>
-                </div>
-
-                <!-- 3ª Caixinha -->
-                <div class="lg:col-span-2 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-3">
-                    <h3 class="text-xl font-medium mb-3">Procedimentos investigatórios e processos criminais</h3>
-                    <p class="text-sm text-brand-light/75 font-light">Atuação jurídica marcada pela firmeza e pelo senso de urgência.</p>
-                </div>
-
-                <!-- 4ª Caixinha -->
-                <div class="lg:col-span-2 lg:col-start-2 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-4">
-                    <h3 class="text-xl font-medium mb-3">Tribunal do Júri</h3>
-                    <p class="text-sm text-brand-light/75 font-light">A experiência de servir como jurado durante a graduação confere ao advogado Gabriel Soares uma postura distinta no plenário, o palco do julgamento dos crimes dolosos contra a vida.</p>
-                </div>
-
-                <!-- 5ª Caixinha -->
-                <div class="lg:col-span-2 bg-brand-surface p-8 border border-white/10 hover:border-brand-accent/70 transition-colors reveal stagger-5">
-                    <h3 class="text-xl font-medium mb-3">Habeas Corpus e Recursos</h3>
-                    <div class="space-y-3 text-sm text-brand-light/75 font-light">
-                        <p>Impetração de Habeas Corpus para preservação ou restituição da liberdade, trancamento de investigações ou processos.</p>
-                        <p>Interposição de recursos perante tribunais estaduais e regionais ou Cortes Superiores (STJ e STF).</p>
+                <div class="draw-frame reveal stagger-2 bg-brand-surface p-8 md:p-10 lg:p-12 flex flex-col justify-between">
+                    <span class="frame-line frame-line-top"></span>
+                    <span class="frame-line frame-line-right"></span>
+                    <span class="frame-line frame-line-bottom"></span>
+                    <span class="frame-line frame-line-left"></span>
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold text-brand-light mb-4">Direito Penal clássico</h3>
+                        <span class="line-divider mb-6"></span>
+                        <p class="text-base text-brand-light/85 font-light leading-relaxed">
+                            Gabriel Soares representa, com firmeza e senso de urgência, os interesses jurídicos de pessoas investigadas, processadas ou vítimas de crimes, em todas as instâncias e em todo o território nacional.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -637,7 +727,7 @@
             }
         });
 
-        const revealElements = document.querySelectorAll('.reveal');
+        const revealElements = document.querySelectorAll('.reveal, .draw-frame');
         const revealOptions = {
             threshold: 0.08,
             rootMargin: "0px 0px -40px 0px"
