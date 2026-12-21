@@ -74,32 +74,39 @@
         }
 
         /* =========================================================
-           FUNDO DE LIVROS COM TRANSPARÊNCIA (DO "SOBRE" ATÉ O RODAPÉ)
+           FUNDO DE LIVROS COM TRANSPARÊNCIA (PROPORCIONAL NO MOBILE E WEB)
            ========================================================= */
         .books-backdrop {
+            position: relative;
+            clip-path: inset(0);
+            -webkit-clip-path: inset(0);
+        }
+
+        .books-backdrop::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100lvh;
             background-image: var(--books-bg);
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
-            position: relative;
-        }
-
-        @media (max-width: 768px) {
-            .books-backdrop {
-                background-attachment: scroll;
-            }
+            z-index: -1;
+            pointer-events: none;
         }
 
         .section-glass-surface {
-            background-color: rgba(14, 36, 51, 0.84);
+            background-color: rgba(14, 36, 51, 0.92);
         }
 
         .section-glass-dark {
-            background-color: rgba(19, 48, 66, 0.82);
+            background-color: rgba(19, 48, 66, 0.91);
         }
 
         .section-glass-deep {
-            background-color: rgba(9, 24, 34, 0.90);
+            background-color: rgba(9, 24, 34, 0.95);
         }
 
         #scroll-progress {
@@ -369,7 +376,7 @@
             width: 100%;
             height: 420px; 
             overflow: hidden;
-            background-color: rgba(9, 24, 34, 0.9); 
+            background-color: rgba(9, 24, 34, 0.94); 
         }
         .crossfade-slide {
             position: absolute;
@@ -543,7 +550,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
                     <!-- 1ª Caixinha -->
-                    <div class="draw-frame from-left bg-brand-surface/85 backdrop-blur-sm p-8 md:p-10 lg:p-12 flex flex-col justify-between">
+                    <div class="draw-frame from-left bg-brand-surface/90 backdrop-blur-sm p-8 md:p-10 lg:p-12 flex flex-col justify-between">
                         <span class="frame-line frame-line-top"></span>
                         <span class="frame-line frame-line-right"></span>
                         <span class="frame-line frame-line-bottom"></span>
@@ -558,7 +565,7 @@
                     </div>
 
                     <!-- 2ª Caixinha -->
-                    <div class="draw-frame from-right bg-brand-surface/85 backdrop-blur-sm p-8 md:p-10 lg:p-12 flex flex-col justify-between">
+                    <div class="draw-frame from-right bg-brand-surface/90 backdrop-blur-sm p-8 md:p-10 lg:p-12 flex flex-col justify-between">
                         <span class="frame-line frame-line-top"></span>
                         <span class="frame-line frame-line-right"></span>
                         <span class="frame-line frame-line-bottom"></span>
@@ -596,7 +603,7 @@
                 <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scroll scroll-smooth pb-4">
                     
                     <!-- Item 1 -->
-                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/85 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-1">
+                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/90 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-1">
                         <div class="crossfade-box">
                             <img src="GSADV8.jpg" class="crossfade-slide anim-reducao-1" alt="Redução de Danos 1">
                             <img src="GSADV9.jpg" class="crossfade-slide anim-reducao-2" alt="Redução de Danos 2">
@@ -610,7 +617,7 @@
                     </div>
 
                     <!-- Item 2 -->
-                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/85 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-2">
+                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/90 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-2">
                         <div class="crossfade-box">
                             <img src="GSADV3.jpg" class="crossfade-slide anim-juri-1" alt="Júri 1">
                             <img src="GSADV4.jpg" class="crossfade-slide anim-juri-2" alt="Júri 2">
@@ -623,7 +630,7 @@
                     </div>
 
                     <!-- Item 3 -->
-                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/85 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-3">
+                    <div class="snap-start shrink-0 w-[85vw] md:w-[45vw] lg:w-[30vw] bg-brand-dark/90 backdrop-blur-sm border border-white/15 flex flex-col reveal stagger-3">
                         <div class="crossfade-box">
                             <img src="GSADV11.jpg" class="crossfade-slide anim-sust-1" alt="Sustentação Oral 1">
                             <img src="GSADV12.jpg" class="crossfade-slide anim-sust-2" alt="Sustentação Oral 2">
@@ -654,7 +661,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <a href="https://lnkd.in/d2q-dAdC" target="_blank" class="group block cursor-pointer reveal stagger-1 bg-brand-surface/85 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
+                    <a href="https://lnkd.in/d2q-dAdC" target="_blank" class="group block cursor-pointer reveal stagger-1 bg-brand-surface/90 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
                         <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                             <div class="w-full h-full bg-[image:var(--pub-1-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                         </div>
@@ -664,7 +671,7 @@
                         <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Leia o artigo <i class="ph ph-arrow-up-right"></i></span>
                     </a>
                     
-                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-2 bg-brand-surface/85 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
+                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-2 bg-brand-surface/90 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
                         <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                             <div class="w-full h-full bg-[image:var(--pub-2-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                         </div>
@@ -674,7 +681,7 @@
                         <span class="text-xs border-b border-brand-accent/60 pb-1 text-brand-accent">Ver no LinkedIn <i class="ph ph-arrow-up-right"></i></span>
                     </a>
 
-                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-3 bg-brand-surface/85 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
+                    <a href="https://br.linkedin.com/in/gabrielsoaresgomes" target="_blank" class="group block cursor-pointer reveal stagger-3 bg-brand-surface/90 backdrop-blur-sm p-6 border border-white/15 hover:border-brand-accent/70 transition-colors">
                         <div class="h-48 bg-brand-deep mb-6 overflow-hidden">
                             <div class="w-full h-full bg-[image:var(--pub-3-img)] bg-cover bg-center group-hover:scale-105 transition-all duration-700"></div>
                         </div>
@@ -699,7 +706,7 @@
 
                     <div class="space-y-6 reveal stagger-3">
                         <a href="https://wa.me/5521992098888" target="_blank" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
-                            <div class="w-12 h-12 bg-brand-deep/80 border border-white/15 flex items-center justify-center rounded-full"><i class="ph ph-whatsapp text-2xl"></i></div>
+                            <div class="w-12 h-12 bg-brand-deep/85 border border-white/15 flex items-center justify-center rounded-full"><i class="ph ph-whatsapp text-2xl"></i></div>
                             <div>
                                 <p class="text-xs text-brand-light/70 uppercase tracking-widest">Plantão / WhatsApp</p>
                                 <p class="font-medium">(21) 9 9209-8888</p>
@@ -707,7 +714,7 @@
                         </a>
                         
                         <a href="mailto:contato@gabrielsoares-adv.com.br" class="flex items-center gap-4 hover:text-brand-accent transition-colors">
-                            <div class="w-12 h-12 bg-brand-deep/80 border border-white/15 flex items-center justify-center rounded-full"><i class="ph ph-envelope-simple text-2xl"></i></div>
+                            <div class="w-12 h-12 bg-brand-deep/85 border border-white/15 flex items-center justify-center rounded-full"><i class="ph ph-envelope-simple text-2xl"></i></div>
                             <div>
                                 <p class="text-xs text-brand-light/70 uppercase tracking-widest">E-mail Corporativo</p>
                                 <p class="font-medium">contato@gabrielsoares-adv.com.br</p>
@@ -725,7 +732,7 @@
                     </div>
                 </div>
 
-                <div class="bg-brand-dark/85 backdrop-blur-sm p-8 md:p-10 border border-white/15 reveal stagger-2">
+                <div class="bg-brand-dark/90 backdrop-blur-sm p-8 md:p-10 border border-white/15 reveal stagger-2">
                     <h3 class="font-serif text-2xl mb-6">Iniciar Atendimento</h3>
                     <form id="wpp-form" class="space-y-6">
                         <div>
